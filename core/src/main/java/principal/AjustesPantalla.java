@@ -5,8 +5,10 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import utilidades.manejadorEntrada;
 
 public class AjustesPantalla implements Screen {
 
@@ -14,6 +16,7 @@ public class AjustesPantalla implements Screen {
     private OrthographicCamera camara;
     private Viewport vista;
     private Texture ajustesImagen;
+    private manejadorEntrada entrada;
 
     private static int volumen = 100;
     private static boolean pantallaCompleta = false;
@@ -26,10 +29,10 @@ public class AjustesPantalla implements Screen {
 
         camara = new OrthographicCamera();
         vista = new FitViewport(ANCHO_VIRTUAL, ALTO_VIRTUAL, camara);
-        vista.apply();
-        camara.position.set(ANCHO_VIRTUAL / 2f, ALTO_VIRTUAL / 2f, 0);
+        vista.apply(true);
 
         ajustesImagen = new Texture(Gdx.files.internal("MENUS/ajustess.jpg"));
+        entrada = new manejadorEntrada(vista);
     }
 
     @Override
@@ -44,34 +47,33 @@ public class AjustesPantalla implements Screen {
         juego.batch.draw(ajustesImagen, 0, 0, ANCHO_VIRTUAL, ALTO_VIRTUAL);
         juego.batch.end();
 
-        if (Gdx.input.justTouched()) {
-            int screenX = Gdx.input.getX();
-            int screenY = Gdx.input.getY();
+        if (entrada.hayClick()) {
+            Vector2 pos = entrada.getUltimoClick();
+            float x = pos.x;
+            float y = pos.y;
 
-            if (screenX >= 603 && screenX <= 646 && screenY >= 411 && screenY <= 447) {
+            if (x >= 603 && x <= 646 && y >= 273 && y <= 309) {
                 if (volumen > 0) volumen -= 10;
-                System.out.println("VOLUMEN: " + volumen + "%");
+                juego.setVolumenPorcentaje(volumen);
             }
 
-            if (screenX >= 707 && screenX <= 748 && screenY >= 411 && screenY <= 446) {
+            if (x >= 707 && x <= 748 && y >= 274 && y <= 309) {
                 if (volumen < 100) volumen += 10;
-                System.out.println("VOLUMEN: " + volumen + "%");
+                juego.setVolumenPorcentaje(volumen);
             }
 
-            if (screenX >= 602 && screenX <= 753 && screenY >= 485 && screenY <= 580) {
+            if (x >= 602 && x <= 753 && y >= 140 && y <= 235) {
                 if (pantallaCompleta) {
                     Gdx.graphics.setWindowedMode(1280, 720);
                     pantallaCompleta = false;
-                    System.out.println("MODO VENTANA");
                 } else {
                     Gdx.graphics.setFullscreenMode(Gdx.graphics.getDisplayMode());
                     pantallaCompleta = true;
-                    System.out.println("PANTALLA COMPLETA");
                 }
+                vista.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
             }
 
-            if (screenX >= 601 && screenX <= 750 && screenY >= 606 && screenY <= 706) {
-                System.out.println("APRETASTE VOLVER");
+            if (x >= 601 && x <= 750 && y >= 14 && y <= 114) {
                 juego.setScreen(new MenuPantalla(juego));
             }
         }
@@ -79,18 +81,17 @@ public class AjustesPantalla implements Screen {
 
     @Override
     public void resize(int width, int height) {
-        vista.update(width, height);
-        camara.position.set(ANCHO_VIRTUAL / 2f, ALTO_VIRTUAL / 2f, 0);
+        vista.update(width, height, true);
     }
 
     @Override
-    public void show() {}
-    @Override
-    public void pause() {}
-    @Override
-    public void resume() {}
-    @Override
-    public void hide() {}
+    public void show() {
+        Gdx.input.setInputProcessor(entrada);
+    }
+
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
 
     @Override
     public void dispose() {

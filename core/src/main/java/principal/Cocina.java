@@ -1,15 +1,17 @@
 package principal;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import utilidades.manejadorEntrada;
 
 public class Cocina implements Screen {
 
@@ -19,11 +21,16 @@ public class Cocina implements Screen {
 
     private OrthographicCamera camara;
     private Viewport vista;
+    private manejadorEntrada entrada;
 
     private Texture fondoCocina;
     private Texture panVacio;
     private Texture panSalchicha;
     private Texture salchichaQuemada;
+
+    private Texture fuegoSheet;
+    private Animation<TextureRegion> animacionFuego;
+    private float tiempoAnimacion = 0;
 
     private ShapeRenderer shapeRenderer;
 
@@ -45,8 +52,8 @@ public class Cocina implements Screen {
     private static final float ANCHO_PAN = 200;
     private static final float ALTO_PAN = 100;
 
-    private static final float PLANCHA_X = 500;
-    private static final float PLANCHA_Y = 180;
+    private static final float PLANCHA_X = 620;
+    private static final float PLANCHA_Y = 280;
     private static final float PLANCHA_ANCHO = 400;
     private static final float PLANCHA_ALTO = 250;
 
@@ -57,13 +64,27 @@ public class Cocina implements Screen {
 
         camara = new OrthographicCamera();
         vista = new FitViewport(ANCHO_VIRTUAL, ALTO_VIRTUAL, camara);
-        vista.apply();
-        camara.position.set(ANCHO_VIRTUAL / 2f, ALTO_VIRTUAL / 2f, 0);
+        vista.apply(true);
+
+        entrada = new manejadorEntrada(vista);
 
         fondoCocina = new Texture(Gdx.files.internal("MENUS/COCINFULL.png"));
         panVacio = new Texture(Gdx.files.internal("COCINA/PAN_VACIO.png"));
         panSalchicha = new Texture(Gdx.files.internal("COCINA/PAN_SALCHICHA.png"));
         salchichaQuemada = new Texture(Gdx.files.internal("COCINA/SALCHICHA_QUEMADA.png"));
+
+        fuegoSheet = new Texture(Gdx.files.internal("COCINA/FUEGO_SHEET.png"));
+        int framesCount = 2;
+        TextureRegion[][] regiones = TextureRegion.split(
+            fuegoSheet,
+            fuegoSheet.getWidth() / framesCount,
+            fuegoSheet.getHeight()
+        );
+        TextureRegion[] frames = new TextureRegion[framesCount];
+        for (int i = 0; i < framesCount; i++) {
+            frames[i] = regiones[0][i];
+        }
+        animacionFuego = new Animation<TextureRegion>(0.2f, frames);
 
         shapeRenderer = new ShapeRenderer();
     }
@@ -71,6 +92,12 @@ public class Cocina implements Screen {
     @Override
     public void render(float delta) {
         cocinaManager.actualizar(delta);
+        tiempoAnimacion += delta;
+
+        if (entrada.presionoEscape()) {
+            juego.setScreen(new pausaPantalla(juego, this));
+            return;
+        }
 
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -91,10 +118,8 @@ public class Cocina implements Screen {
             }
         }
 
-        if (!entrando && !saliendo && Gdx.input.justTouched()) {
-            Vector2 touchPos = new Vector2(Gdx.input.getX(), Gdx.input.getY());
-            vista.unproject(touchPos);
-
+        if (!entrando && !saliendo && entrada.hayClick()) {
+            Vector2 touchPos = entrada.getUltimoClick();
             float x = touchPos.x;
             float y = touchPos.y;
 
@@ -124,10 +149,12 @@ public class Cocina implements Screen {
         switch (cocinaManager.getEstadoSalchicha()) {
             case COCINANDO:
             case LISTO:
-                juego.batch.draw(panSalchicha, PLANCHA_X + 80, PLANCHA_Y + 30, 200, 100);
+                TextureRegion cuadroActual = animacionFuego.getKeyFrame(tiempoAnimacion, true);
+                juego.batch.draw(cuadroActual, PLANCHA_X + 110, PLANCHA_Y + 10, 140, 50);
+                juego.batch.draw(panSalchicha, PLANCHA_X + 80, PLANCHA_Y + 45, 200, 100);
                 break;
             case QUEMADO:
-                juego.batch.draw(salchichaQuemada, PLANCHA_X + 80, PLANCHA_Y + 30, 200, 100);
+                juego.batch.draw(salchichaQuemada, PLANCHA_X + 80, PLANCHA_Y + 45, 200, 100);
                 break;
             case VACIO:
                 break;
@@ -137,7 +164,7 @@ public class Cocina implements Screen {
 
         dibujarBarraCoccion();
 
-        if (!entrando && !saliendo && Gdx.input.isKeyJustPressed(Input.Keys.LEFT)) {
+        if (!entrando && !saliendo && entrada.presionoIzquierda()) {
             saliendo = true;
             tiempoTransicion = 0;
         }
@@ -193,18 +220,17 @@ public class Cocina implements Screen {
 
     @Override
     public void resize(int width, int height) {
-        vista.update(width, height);
-        camara.position.set(ANCHO_VIRTUAL / 2f, ALTO_VIRTUAL / 2f, 0);
+        vista.update(width, height, true);
     }
 
     @Override
-    public void show() {}
-    @Override
-    public void pause() {}
-    @Override
-    public void resume() {}
-    @Override
-    public void hide() {}
+    public void show() {
+        Gdx.input.setInputProcessor(entrada);
+    }
+
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
 
     @Override
     public void dispose() {
@@ -212,6 +238,7 @@ public class Cocina implements Screen {
         if (panVacio != null) panVacio.dispose();
         if (panSalchicha != null) panSalchicha.dispose();
         if (salchichaQuemada != null) salchichaQuemada.dispose();
+        if (fuegoSheet != null) fuegoSheet.dispose();
         if (shapeRenderer != null) shapeRenderer.dispose();
     }
 }

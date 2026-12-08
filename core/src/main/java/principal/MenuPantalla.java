@@ -5,9 +5,10 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import utilidades.manejadorEntrada;
 
 public class MenuPantalla implements Screen {
 
@@ -15,6 +16,7 @@ public class MenuPantalla implements Screen {
     private OrthographicCamera camara;
     private Viewport vista;
     private Texture menuImagen;
+    private manejadorEntrada entrada;
 
     private static final float ANCHO_VIRTUAL = 1280;
     private static final float ALTO_VIRTUAL = 720;
@@ -24,10 +26,10 @@ public class MenuPantalla implements Screen {
 
         camara = new OrthographicCamera();
         vista = new FitViewport(ANCHO_VIRTUAL, ALTO_VIRTUAL, camara);
-        vista.apply();
-        camara.position.set(ANCHO_VIRTUAL / 2f, ALTO_VIRTUAL / 2f, 0);
+        vista.apply(true);
 
         menuImagen = new Texture(Gdx.files.internal("MENUS/MENU.jpg"));
+        entrada = new manejadorEntrada(vista);
     }
 
     @Override
@@ -42,22 +44,20 @@ public class MenuPantalla implements Screen {
         juego.batch.draw(menuImagen, 0, 0, ANCHO_VIRTUAL, ALTO_VIRTUAL);
         juego.batch.end();
 
-        if (Gdx.input.justTouched()) {
-            int screenX = Gdx.input.getX();
-            int screenY = Gdx.input.getY();
+        if (entrada.hayClick()) {
+            Vector2 pos = entrada.getUltimoClick();
+            float x = pos.x;
+            float y = pos.y;
 
-            if (screenX >= 558 && screenX <= 777 && screenY >= 322 && screenY <= 362) {
-                System.out.println("APRETASTE JUGAR");
+            if (x >= 558 && x <= 777 && y >= 358 && y <= 398) {
                 juego.setScreen(new DiaPantalla(juego));
             }
 
-            if (screenX >= 560 && screenX <= 776 && screenY >= 386 && screenY <= 424) {
-                System.out.println("APRETASTE AJUSTES");
+            if (x >= 560 && x <= 776 && y >= 296 && y <= 334) {
                 juego.setScreen(new AjustesPantalla(juego));
             }
 
-            if (screenX >= 557 && screenX <= 779 && screenY >= 444 && screenY <= 486) {
-                System.out.println("APRETASTE SALIR");
+            if (x >= 557 && x <= 779 && y >= 234 && y <= 276) {
                 Gdx.app.exit();
             }
         }
@@ -65,18 +65,17 @@ public class MenuPantalla implements Screen {
 
     @Override
     public void resize(int width, int height) {
-        vista.update(width, height);
-        camara.position.set(ANCHO_VIRTUAL / 2f, ALTO_VIRTUAL / 2f, 0);
+        vista.update(width, height, true);
     }
 
     @Override
-    public void show() {}
-    @Override
-    public void pause() {}
-    @Override
-    public void resume() {}
-    @Override
-    public void hide() {}
+    public void show() {
+        Gdx.input.setInputProcessor(entrada);
+    }
+
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
 
     @Override
     public void dispose() {

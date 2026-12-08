@@ -1,19 +1,34 @@
 package principal;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Main extends Game {
 
     public SpriteBatch batch;
+    public Music musicaFondo;
+    public float volumen = 1.0f;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
 
-        System.out.println("JUEGO INICIADO");
+        musicaFondo = Gdx.audio.newMusic(Gdx.files.internal("SONIDOS/musica.mp3"));
+        musicaFondo.setLooping(true);
+        musicaFondo.setVolume(volumen);
+        musicaFondo.play();
 
+        System.out.println("JUEGO INICIADO");
         this.setScreen(new MenuPantalla(this));
+    }
+
+    public void setVolumenPorcentaje(int porcentaje) {
+        volumen = porcentaje / 100f;
+        if (musicaFondo != null) {
+            musicaFondo.setVolume(volumen);
+        }
     }
 
     @Override
@@ -23,11 +38,8 @@ public class Main extends Game {
 
     @Override
     public void dispose() {
-        if (batch != null) {
-            batch.dispose();
-        }
-        if (getScreen() != null) {
-            getScreen().dispose();
-        }
+        if (batch != null) batch.dispose();
+        if (musicaFondo != null) musicaFondo.dispose();
+        if (getScreen() != null) getScreen().dispose();
     }
 }

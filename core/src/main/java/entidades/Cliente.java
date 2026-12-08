@@ -18,7 +18,7 @@ public abstract class Cliente {
         this.dialogo = new ArbolDialogo();
 
         generarPedidoAleatorio();
-        configurarDialogos(); // Método abstracto que implementa cada hijo
+        configurarDialogos();
     }
 
     protected void generarPedidoAleatorio() {
@@ -41,7 +41,6 @@ public abstract class Cliente {
         }
     }
 
-    // Cada personaje hijo estará obligado a definir sus propios diálogos acá
     protected abstract void configurarDialogos();
 
     public String getNombre() { return nombre; }
