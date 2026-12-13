@@ -1,10 +1,14 @@
 package principal;
 
+import entidades.Jugador;
+
 public class ManejadorCocina {
 
     public enum EstadoSalchicha {
         VACIO, COCINANDO, LISTO, QUEMADO
     }
+
+    private Jugador jugador;
 
     private boolean tienePanEnMesada = true;
     private EstadoSalchicha estadoSalchicha = EstadoSalchicha.VACIO;
@@ -15,9 +19,16 @@ public class ManejadorCocina {
     private static final float TIEMPO_LISTO = 4.0f;
     private static final float TIEMPO_QUEMADO = 8.0f;
 
+    public ManejadorCocina(Jugador jugador) {
+        this.jugador = jugador;
+    }
+
     public void actualizar(float delta) {
-        if (estadoSalchicha == EstadoSalchicha.COCINANDO || estadoSalchicha == EstadoSalchicha.LISTO) {
+        if (estadoSalchicha == EstadoSalchicha.COCINANDO ||
+            estadoSalchicha == EstadoSalchicha.LISTO) {
+
             tiempoCoccion += delta;
+
             if (tiempoCoccion >= TIEMPO_QUEMADO) {
                 estadoSalchicha = EstadoSalchicha.QUEMADO;
             } else if (tiempoCoccion >= TIEMPO_LISTO) {
@@ -38,16 +49,24 @@ public class ManejadorCocina {
 
     public void tocarPlancha() {
         if (estadoSalchicha == EstadoSalchicha.VACIO) {
-            estadoSalchicha = EstadoSalchicha.COCINANDO;
-            tiempoCoccion = 0;
+
+            if (jugador.tieneStock()) {
+                jugador.descontarStock();
+                estadoSalchicha = EstadoSalchicha.COCINANDO;
+                tiempoCoccion = 0;
+            }
+
         } else if (estadoSalchicha == EstadoSalchicha.LISTO) {
+
             if (tienePanEnMesada) {
                 tienePanEnMesada = false;
                 panchoCompletoEnMesada = true;
                 estadoSalchicha = EstadoSalchicha.VACIO;
                 tiempoCoccion = 0;
             }
+
         } else if (estadoSalchicha == EstadoSalchicha.QUEMADO) {
+
             estadoSalchicha = EstadoSalchicha.VACIO;
             tiempoCoccion = 0;
         }
@@ -58,6 +77,17 @@ public class ManejadorCocina {
             tienePanchoEnMano = false;
             return true;
         }
+
+        return false;
+    }
+
+    public boolean comerPancho() {
+        if (tienePanchoEnMano) {
+            tienePanchoEnMano = false;
+            jugador.consumirComida();
+            return true;
+        }
+
         return false;
     }
 

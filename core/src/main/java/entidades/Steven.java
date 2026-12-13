@@ -6,6 +6,9 @@ public class Steven extends Cliente {
 
     public Steven() {
         super("Steven", "PERSONAJES/STEVEN SEAGAL.png");
+
+        pedido.clear();
+        pedido.add(new Producto("Pancho", 150.0, true));
     }
 
     @Override

@@ -5,7 +5,7 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
-public class manejadorEntrada extends InputAdapter {
+public class ManejadorEntrada extends InputAdapter {
 
     private Viewport vista;
     private boolean clickPendiente = false;
@@ -16,7 +16,7 @@ public class manejadorEntrada extends InputAdapter {
     private boolean teclaEspacio = false;
     private boolean teclaEscape = false;
 
-    public manejadorEntrada(Viewport vista) {
+    public ManejadorEntrada(Viewport vista) {
         this.vista = vista;
     }
 

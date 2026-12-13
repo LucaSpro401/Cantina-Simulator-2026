@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import utilidades.manejadorEntrada;
+import utilidades.ManejadorEntrada;
 
 public class MenuPantalla implements Screen {
 
@@ -16,7 +16,7 @@ public class MenuPantalla implements Screen {
     private OrthographicCamera camara;
     private Viewport vista;
     private Texture menuImagen;
-    private manejadorEntrada entrada;
+    private ManejadorEntrada entrada;
 
     private static final float ANCHO_VIRTUAL = 1280;
     private static final float ALTO_VIRTUAL = 720;
@@ -29,7 +29,7 @@ public class MenuPantalla implements Screen {
         vista.apply(true);
 
         menuImagen = new Texture(Gdx.files.internal("MENUS/MENU.jpg"));
-        entrada = new manejadorEntrada(vista);
+        entrada = new ManejadorEntrada(vista);
     }
 
     @Override
@@ -50,6 +50,7 @@ public class MenuPantalla implements Screen {
             float y = pos.y;
 
             if (x >= 558 && x <= 777 && y >= 358 && y <= 398) {
+                juego.jugador = new entidades.Jugador("Jugador", 1000);
                 juego.setScreen(new DiaPantalla(juego));
             }
 

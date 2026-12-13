@@ -41,6 +41,42 @@ public abstract class Cliente {
         }
     }
 
+    public boolean tieneProductoPendiente(String nombreProducto) {
+        for (Producto producto : pedido) {
+            if (producto.getNombre().equals(nombreProducto)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Producto buscarProducto(String nombreProducto) {
+        for (Producto producto : pedido) {
+            if (producto.getNombre().equals(nombreProducto)) {
+                return producto;
+            }
+        }
+        return null;
+    }
+
+    public void completarProducto(String nombreProducto) {
+        Producto producto = buscarProducto(nombreProducto);
+
+        if (producto != null) {
+            pedido.remove(producto);
+        }
+    }
+
+    public boolean pedidoCompleto() {
+        return pedido.isEmpty();
+    }
+
+    public void agregarProductoAlPedido(Producto producto) {
+        if (!tieneProductoPendiente(producto.getNombre())) {
+            pedido.add(producto);
+        }
+    }
+
     protected abstract void configurarDialogos();
 
     public String getNombre() { return nombre; }

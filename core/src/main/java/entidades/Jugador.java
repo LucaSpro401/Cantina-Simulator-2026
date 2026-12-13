@@ -7,6 +7,7 @@ public class Jugador {
     private int infracciones;
     private int diaActual;
     private int stockPanchos;
+    private int stockCocas;
 
     public Jugador(String nombre, double dineroInicial) {
         this.nombre = nombre;
@@ -15,16 +16,21 @@ public class Jugador {
         this.infracciones = 0;
         this.diaActual = 1;
         this.stockPanchos = 5;
+        this.stockCocas = 5;
     }
 
     public boolean tieneStock() {
         return stockPanchos > 0;
     }
 
+    public boolean tieneStockCocas() {
+        return stockCocas > 0;
+    }
+
     public void reponerStock(int cantidad, double costo) {
-        if (this.dinero >= costo) {
-            this.dinero -= costo;
-            this.stockPanchos += cantidad;
+        if (cantidad > 0 && costo >= 0 && dinero >= costo) {
+            dinero -= costo;
+            stockPanchos += cantidad;
         }
     }
 
@@ -34,20 +40,32 @@ public class Jugador {
         }
     }
 
+    public void descontarStockCoca() {
+        if (stockCocas > 0) {
+            stockCocas--;
+        }
+    }
+
+    public void agregarDinero(double cantidad) {
+        if (cantidad > 0) {
+            dinero += cantidad;
+        }
+    }
+
     public void consumirComida() {
-        this.hambre = Math.min(100, this.hambre + 30);
+        hambre = Math.min(100, hambre + 30);
     }
 
     public void reducirHambre() {
-        this.hambre -= 15;
+        hambre = Math.max(0, hambre - 15);
     }
 
     public void agregarInfraccion() {
-        this.infracciones++;
+        infracciones++;
     }
 
     public boolean despido() {
-        return this.infracciones >= 3;
+        return infracciones >= 3;
     }
 
     public String getNombre() { return nombre; }
@@ -58,4 +76,5 @@ public class Jugador {
     public int getDiaActual() { return diaActual; }
     public void setDiaActual(int diaActual) { this.diaActual = diaActual; }
     public int getStockPanchos() { return stockPanchos; }
+    public int getStockCocas() { return stockCocas; }
 }

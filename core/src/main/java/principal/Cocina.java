@@ -11,7 +11,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import utilidades.manejadorEntrada;
+import utilidades.ManejadorEntrada;
 
 public class Cocina implements Screen {
 
@@ -21,7 +21,7 @@ public class Cocina implements Screen {
 
     private OrthographicCamera camara;
     private Viewport vista;
-    private manejadorEntrada entrada;
+    private ManejadorEntrada entrada;
 
     private Texture fondoCocina;
     private Texture panVacio;
@@ -66,7 +66,7 @@ public class Cocina implements Screen {
         vista = new FitViewport(ANCHO_VIRTUAL, ALTO_VIRTUAL, camara);
         vista.apply(true);
 
-        entrada = new manejadorEntrada(vista);
+        entrada = new ManejadorEntrada(vista);
 
         fondoCocina = new Texture(Gdx.files.internal("MENUS/COCINFULL.png"));
         panVacio = new Texture(Gdx.files.internal("COCINA/PAN_VACIO.png"));
@@ -95,7 +95,7 @@ public class Cocina implements Screen {
         tiempoAnimacion += delta;
 
         if (entrada.presionoEscape()) {
-            juego.setScreen(new pausaPantalla(juego, this));
+            juego.setScreen(new PausaPantalla(juego, this));
             return;
         }
 

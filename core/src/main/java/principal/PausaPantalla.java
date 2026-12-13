@@ -10,9 +10,9 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import utilidades.manejadorEntrada;
+import utilidades.ManejadorEntrada;
 
-public class pausaPantalla implements Screen {
+public class PausaPantalla implements Screen {
 
     private final Main juego;
     private final Screen pantallaAnterior;
@@ -20,12 +20,12 @@ public class pausaPantalla implements Screen {
     private Viewport vista;
     private ShapeRenderer shapeRenderer;
     private BitmapFont fuente;
-    private manejadorEntrada entrada;
+    private ManejadorEntrada entrada;
 
     private static final float ANCHO_VIRTUAL = 1280;
     private static final float ALTO_VIRTUAL = 720;
 
-    public pausaPantalla(Main juego, Screen pantallaAnterior) {
+    public PausaPantalla(Main juego, Screen pantallaAnterior) {
         this.juego = juego;
         this.pantallaAnterior = pantallaAnterior;
 
@@ -37,7 +37,7 @@ public class pausaPantalla implements Screen {
         fuente = new BitmapFont();
         fuente.getData().setScale(2f);
 
-        entrada = new manejadorEntrada(vista);
+        entrada = new ManejadorEntrada(vista);
     }
 
     @Override

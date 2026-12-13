@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import utilidades.manejadorEntrada;
+import utilidades.ManejadorEntrada;
 
 public class AjustesPantalla implements Screen {
 
@@ -16,7 +16,7 @@ public class AjustesPantalla implements Screen {
     private OrthographicCamera camara;
     private Viewport vista;
     private Texture ajustesImagen;
-    private manejadorEntrada entrada;
+    private ManejadorEntrada entrada;
 
     private static int volumen = 100;
     private static boolean pantallaCompleta = false;
@@ -32,7 +32,7 @@ public class AjustesPantalla implements Screen {
         vista.apply(true);
 
         ajustesImagen = new Texture(Gdx.files.internal("MENUS/ajustess.jpg"));
-        entrada = new manejadorEntrada(vista);
+        entrada = new ManejadorEntrada(vista);
     }
 
     @Override
