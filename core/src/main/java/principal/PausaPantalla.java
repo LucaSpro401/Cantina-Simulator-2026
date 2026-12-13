@@ -50,13 +50,11 @@ public class PausaPantalla implements Screen {
             float x = pos.x;
             float y = pos.y;
 
-            // Botón Reanudar
             if (x >= 440 && x <= 840 && y >= 320 && y <= 390) {
                 juego.setScreen(pantallaAnterior);
                 return;
             }
 
-            // Botón Volver al Menú
             if (x >= 440 && x <= 840 && y >= 210 && y <= 280) {
                 juego.setScreen(new MenuPantalla(juego));
                 return;

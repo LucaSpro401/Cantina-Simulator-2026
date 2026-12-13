@@ -72,9 +72,8 @@ public class JuegoPantalla implements Screen {
     private float cocaAlto = 48;
 
     private float tiempoHambre = 0;
-    private static final float INTERVALO_HAMBRE = 5f;
+    private static final float INTERVALO_HAMBRE = 15f;
 
-    // Cierre del día
     private boolean mostrandoCierreDia = false;
     private boolean mostrandoImagenFinal = false;
     private boolean esperandoEspacioCierre = false;
@@ -127,7 +126,6 @@ public class JuegoPantalla implements Screen {
         if (mostrandoImagenFinal) {
             dibujarImagenFinal();
             if (entrada.presionoEspacio()) {
-                // El día finalizó. Por ahora volvemos al menú.
                 juego.setScreen(new MenuPantalla(juego));
             }
             return;

@@ -98,7 +98,6 @@ public class ComputadoraPantalla implements Screen {
         float x = posicion.x;
         float y = posicion.y;
 
-        // Zona del botón COMPRAR STOCK.
         if (x >= 400 && x <= 880 &&
             y >= 250 && y <= 400) {
 
