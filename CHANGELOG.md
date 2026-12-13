@@ -49,4 +49,12 @@
 - Mejora de imagenes
 - Musica ambiente y sonido de cobro
 - animacion hecha con imagenes del fuego
-  
+
+- ## [0.1.7] - 2026-12-13
+### Agregado
+- Implementacion de cliente "Eshak"
+- Implementacion de la computadora
+- Implementacion de mecanica de comer un pancho del propio stock
+- Implementacion de sistema de derrota mediante el hambre
+- Mejora del HUD
+
