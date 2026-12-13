@@ -106,4 +106,4 @@ https://github.com/LucaSpro401/Cantina-Simulator-2026/wiki/INFORMACION
 
 ## Enlace al video de la segunda preentrega
 
-Pendiente de agregar.
+https://www.youtube.com/watch?v=UL-WYDgwjmE
