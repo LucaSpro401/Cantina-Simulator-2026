@@ -43,5 +43,10 @@
 - Implementación de sistema de cocina con timer
 - Implementación de bebida cola
 - agregación de más dialogo
-  
+
+- ## [0.1.6] - 2026-12-10
+### Agregado
+- Mejora de imagenes
+- Musica ambiente y sonido de cobro
+- animacion hecha con imagenes del fuego
   
